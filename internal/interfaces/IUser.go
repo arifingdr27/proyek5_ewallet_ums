@@ -7,7 +7,7 @@ import (
 )
 
 type IUserRepository interface {
-	InsertNewUser(ctx context.Context, user models.User) error
+	InsertNewUser(ctx context.Context, user *models.User) error
 	GetUserByUsername(ctx context.Context, username string) (*models.User, error)
 	InsertNewUserSession(ctx context.Context, userSession models.UserSession) error
 	DeleteUserSession(ctx context.Context, token string) error

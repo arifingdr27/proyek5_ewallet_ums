@@ -12,6 +12,7 @@ import (
 
 type RegisterService struct {
 	UserRepo interfaces.IUserRepository
+	External interfaces.IExternal
 }
 
 func (rs RegisterService) Register(ctx context.Context, register models.User) (interface{}, error) {
@@ -22,7 +23,11 @@ func (rs RegisterService) Register(ctx context.Context, register models.User) (i
 	register.Password = string(hashPassword)
 	register.CreatedAt = time.Now()
 	register.UpdatedAt = time.Now()
-	if err := rs.UserRepo.InsertNewUser(ctx, register); err != nil {
+	if err := rs.UserRepo.InsertNewUser(ctx, &register); err != nil {
+		return nil, err
+	}
+	_, err = rs.External.CreateWallet(ctx, register.ID)
+	if err != nil {
 		return nil, err
 	}
 	return register, nil

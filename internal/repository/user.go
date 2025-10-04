@@ -12,7 +12,7 @@ type UserRepository struct {
 	DB *gorm.DB
 }
 
-func (r *UserRepository) InsertNewUser(ctx context.Context, user models.User) error {
+func (r *UserRepository) InsertNewUser(ctx context.Context, user *models.User) error {
 	if err := r.DB.Create(&user).Error; err != nil {
 		return err
 	}

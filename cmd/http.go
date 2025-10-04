@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"ewallet-ums/external"
 	"ewallet-ums/helpers"
 	"ewallet-ums/internal/api"
 	"ewallet-ums/internal/interfaces"
@@ -51,8 +52,11 @@ func depedencyInject() *Depedency {
 	repository := &repository.UserRepository{
 		DB: helpers.DB,
 	}
+	externalService := external.External{}
+
 	registerSvc := services.RegisterService{
 		UserRepo: repository,
+		External: &externalService,
 	}
 	registerAPI := api.Register{
 		RegisterService: &registerSvc,
